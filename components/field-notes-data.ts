@@ -88,7 +88,7 @@ export const QUESTIONS = [
 ] as const;
 
 export const NOT_CLAIMED =
-  "These notes do not claim that the proof was verified here, that any of its three main theorems was checked, or that the sketches compute the proof’s own objects. They compute small relatives of them. The scripts behind the first column are kept with this app’s source.";
+  "These notes do not claim that the proof was verified here, that any of its three main theorems was checked, or that the sketches compute the proof’s own objects. They compute small relatives of them. The scripts behind the first column, and this app’s source, are public at github.com/thebrubaker/riemann-hypothesis-explainer.";
 
 // Section "Where the proof is tight, and where it has room". `read` says whether the cited lines were read for
 // this page (true) or are reported by Gemini Neon from its own reading of the source (false).
