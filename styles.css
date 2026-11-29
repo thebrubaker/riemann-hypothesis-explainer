@@ -1,0 +1,152 @@
+/**
+ * The name map every runtime component resolves against, and the base rules they assume.
+ *
+ * It ships with the components rather than with the SDK because an app imports those components
+ * live, from this package, and a utility they write compiles to nothing unless this map reached
+ * the app's Tailwind root. The app reaches it by @import from app.css.
+ *
+ * This file opens no Tailwind root. It is reached FROM a root, never one itself, and a second
+ * root is refused. @theme, @custom-variant and @layer base all merge across that hop, which
+ * packages/daemon/test/tailwind-facts.test.ts holds against the installed Tailwind.
+ *
+ * VALUES are not here. A token's value comes from the app's own tokens.css and fonts.css.
+ */
+
+/* tw-animate-css: the v4 successor to tailwindcss-animate. shadcn v4 components use
+   animate-in / fade-in-0 / zoom-in-95 / slide-in-* (Dialog, Popover, Tooltip, Sheet, Dropdown…) and the
+   accordion-up/down + collapsible-up/down keyframes (Accordion, Collapsible), all of which live here, not
+   in core Tailwind v4. Without this they silently no-op (no error; component shows but never animates open). */
+@import "tw-animate-css";
+
+/* `dark:` is a CLASS variant, not a media query, so a register's own `.dark` overrides decide
+   what it means rather than the browser deciding for them. The marker is stamped on <html> by
+   followColorScheme(), from the OS preference. Selector is shadcn v4's, so a hand-set `.dark`
+   works too. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* Scale-axis type utilities (register Tier 3): text-title/body/caption/meta/control
+	   resolve per scope (.scale-content default / .scale-chrome / .scale-touch). Heights
+	   use the shorthand h-(--control-h) at call sites, no spacing key needed. */
+  --text-title: var(--type-title, 16px);
+  --text-title--line-height: 1.3;
+  --text-title--font-weight: var(--w-title, 600);
+  --text-body: var(--type-body, 14px);
+  --text-body--line-height: var(--lh-body, 1.5);
+  --text-caption: var(--type-caption, 12px);
+  --text-caption--line-height: 1.4;
+  --text-meta: var(--type-meta, 11px);
+  --text-meta--line-height: 1;
+  --text-control: var(--type-control, 14px);
+  --text-control--line-height: 1;
+  --text-stat: var(--type-stat, 24px);
+  --text-stat--line-height: 1.15;
+  --text-stat--font-weight: 600;
+  /* Radius: shadcn v4's four rungs, derived from --radius. Without these mappings the
+	   rounded-* utilities compile to Tailwind's stock literals and --radius is inert, a
+	   theme could define it eight times and every card still rendered off-register. */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+  --color-canvas: var(--canvas);
+  --color-rule: var(--rule);
+  --color-link: var(--link);
+  /* shadcn full token set, added so bg-secondary/bg-destructive/bg-popover/bg-chart-* generate as
+	   utilities. Values come from each theme block below (undefined → inert for themes that omit them). */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  /* Sidebar token family. shadcn's Sidebar is the one component with its own colour
+	   vocabulary, bg-sidebar, text-sidebar-foreground, bg-sidebar-accent, border-sidebar-border,
+	   ring-sidebar-ring. Without these keys those utilities never generate and the sidebar renders
+	   transparent on the page ground. Every theme block below defines the values by aliasing its own
+	   register tokens, so a re-theme carries the navigation surface with it. */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Palatino, Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius: 0.625rem;
+}
+
+/* Display face for headings: a register sets --font-display to override, otherwise headings fall
+   back to the sans body face. In @layer base, not unlayered: unlayered CSS beats every layer at
+   any specificity, so an unlayered rule here silently outranked the register's own reading
+   surface, whose heading face is set in @layer components. Utilities still win over both. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display, var(--font-sans));
+  }
+}
+
+/* shadcn base, default border color. Tailwind v4 changed the bare `border` utility's default
+   color to currentColor (it was gray-200 in v3), so an uncolored `border`/`border-b`/`border-t`
+   falls through to the ink text color. shadcn's globals.css fixes this with exactly this base rule
+   so every uncolored border/divider resolves to the active theme's hairline (--border). Without it,
+   Table dividers, Card edges, Separator, etc. render as ink. Components that name their own border
+   token (border-input, border-primary…) are unaffected, those win on specificity/cascade. */
+@layer base {
+  *,
+  ::after,
+  ::before {
+    border-color: var(--border);
+  }
+}
+
+/* The app-root contract. Every app root fills the viewport, so an app's h-full, min-h-full and
+   height:100% resolve against it. In @layer base, so a utility at a call site still wins.
+
+   The themed ground extends onto html and #root, not body alone: the overscroll area paints from
+   html, so an app on a dark ground would otherwise flash the white default there. */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+  html,
+  #root {
+    background-color: var(--background);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}

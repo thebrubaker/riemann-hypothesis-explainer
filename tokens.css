@@ -1,0 +1,268 @@
+/* Night: the house register for personal and Digital Pine work, and the runtime's base default.
+   Warm-neutral monochrome, light and dark. Light is the scope's base; `.dark` on html flips it.
+   Three planes: --sidebar for chrome (bars, rails, footers), --background for the working area,
+   --card for what is raised on it (cards, inspectors); --popover, lightest, for what floats over
+   them, with a hairline and no shadow. In light, card and popover are both white and the hairline
+   alone tells them apart. Controls are filled surfaces one step off
+   their ground (--control), with --control-amount for a slider's fill and --control-on for a
+   picked segment. --data-1..5 are five quiet hues of equal lightness for one job: telling four or
+   more series or categories apart inside a chart and its key. --chart-1..5 stay grey.
+   --destructive is the one red: the words of the error that is primary on a screen, and a field's
+   error ring. Never a dot, a fill, a border or a button. Attention that is not an error is set in
+   reverse (--primary on --primary-foreground), not in red. */
+.theme-night,
+:root:has(.theme-night) {
+  color-scheme: light;
+  --background: #fafaf7;
+  --foreground: #1b1b19;
+  --card: #ffffff;
+  --card-foreground: #1b1b19;
+  --muted: rgb(27 27 25 / 0.04);
+  --muted-foreground: #74736e;
+  --border: #e5e4df;
+  --input: #dbd9d5;
+  --primary: #1b1b19;
+  --primary-foreground: #fafaf7;
+  --secondary: rgb(27 27 25 / 0.05);
+  --secondary-foreground: #1b1b19;
+  --accent: rgb(27 27 25 / 0.06);
+  --accent-foreground: #1b1b19;
+  --ring: #8f8e89;
+  --destructive: oklch(0.53 0.13 30);
+  --destructive-foreground: #fafaf7;
+  --popover: #ffffff;
+  --popover-foreground: #1b1b19;
+  --soft: #4a4945;
+  --faint: #93928c;
+  --control: rgb(27 27 25 / 0.05);
+  --control-hover: rgb(27 27 25 / 0.08);
+  --control-amount: rgb(27 27 25 / 0.1);
+  --control-on: #ffffff;
+  --rail-active: rgb(27 27 25 / 0.06);
+  --radius: 0.5rem;
+  --chart-1: #1b1b19;
+  --chart-2: #4a4945;
+  --chart-3: #74736e;
+  --chart-4: #a3a29c;
+  --chart-5: #c9c8c2;
+  --sidebar: #f2f1ee;
+  --data-1: oklch(0.56 0.085 250);
+  --data-2: oklch(0.56 0.085 190);
+  --data-3: oklch(0.56 0.085 135);
+  --data-4: oklch(0.56 0.085 85);
+  --data-5: oklch(0.56 0.085 315);
+}
+
+.theme-night.dark,
+.dark .theme-night,
+.dark:root:has(.theme-night) {
+  color-scheme: dark;
+  --background: #131211;
+  --foreground: #dedcd4;
+  --card: #1a1917;
+  --card-foreground: #dedcd4;
+  --muted: #1c1b19;
+  --muted-foreground: #8f8d85;
+  --border: #2a2926;
+  --input: #33322e;
+  --primary: #d6d4cc;
+  --primary-foreground: #131211;
+  --secondary: #1c1b19;
+  --secondary-foreground: #dedcd4;
+  --accent: #262522;
+  --accent-foreground: #dedcd4;
+  --ring: #8f8d85;
+  --destructive: oklch(0.68 0.15 30);
+  --destructive-foreground: #dedcd4;
+  --popover: #1e1d1a;
+  --popover-foreground: #dedcd4;
+  --soft: #b0aea6;
+  --faint: #6f6d66;
+  --control: #201f1c;
+  --control-hover: #262522;
+  --control-amount: #34322e;
+  --control-on: #3a3834;
+  --rail-active: #1f1e1b;
+  --chart-1: #dedcd4;
+  --chart-2: #b0aea6;
+  --chart-3: #8f8d85;
+  --chart-4: #6f6d66;
+  --chart-5: #4f4e49;
+  --sidebar: #0e0d0c;
+  --data-1: oklch(0.74 0.075 250);
+  --data-2: oklch(0.74 0.075 190);
+  --data-3: oklch(0.74 0.075 135);
+  --data-4: oklch(0.74 0.075 85);
+  --data-5: oklch(0.74 0.075 315);
+}
+
+.theme-night,
+:root:has(.theme-night) {
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+
+  /* The app scale's sizes, read by the runtime's text-title/body/caption/meta/stat/control. */
+  --type-title: 1.25rem;
+  --w-title: 500;
+  --type-body: 0.8125rem;
+  --type-caption: 0.75rem;
+  --type-meta: 0.6875rem;
+  --type-stat: 1.5rem;
+  --type-control: 0.8125rem;
+}
+
+/* The rest fill is a utility, not a --color-control token: a colour named control would take the
+   class text-control, which is the app scale's control size. So bg-control is the one class for the
+   fill, and text-control is only a size. The other control fills keep their colour tokens. */
+@utility bg-control {
+  background-color: var(--control);
+}
+
+/* Text is the app scale's body by default, so unsized text lands on the scale. */
+@layer base {
+  .theme-night body {
+    font-size: var(--type-body);
+    line-height: 1.25rem;
+  }
+}
+
+@theme inline {
+  --color-soft: var(--soft);   /* body copy */
+  --color-faint: var(--faint); /* labels, numerals */
+  --color-control-hover: var(--control-hover);
+  --color-control-amount: var(--control-amount);
+  --color-control-on: var(--control-on);
+  --color-rail-active: var(--rail-active);
+  --color-data-1: var(--data-1);
+  --color-data-2: var(--data-2);
+  --color-data-3: var(--data-3);
+  --color-data-4: var(--data-4);
+  --color-data-5: var(--data-5);
+  /* Two type scales. The app scale is the runtime's own names (text-title, text-body,
+     text-caption, text-meta, text-stat, text-control), sized for Night through the --type-*
+     values above: a screen of work, 13 px text. The page scale is for reading pages and the
+     register's own preview: text-display, text-headline, text-label and text-prose (the running
+     text), light and spacious.
+     An app uses the app scale only. */
+  --text-title--line-height: 1.75rem; --text-title--letter-spacing: -0.015em;
+  --text-body--line-height: 1.25rem;
+  --text-caption--line-height: 1rem;
+  --text-meta--line-height: 1rem;
+  --text-stat--line-height: 2rem; --text-stat--letter-spacing: -0.02em; --text-stat--font-weight: 300;
+  --text-control--line-height: 1.25rem;
+
+  --text-display: 3.75rem; --text-display--line-height: 1.07; --text-display--letter-spacing: -0.025em;
+  --text-headline: clamp(1.625rem, 2vw, 1.875rem); --text-headline--line-height: 1.15; --text-headline--letter-spacing: -0.025em;
+  --text-label: 0.875rem; --text-label--line-height: 1.5; --text-label--letter-spacing: 0.24em;
+  --text-prose: 1rem; --text-prose--line-height: 1.75rem;
+
+  --font-headline: var(--font-sans);
+  --font-headline--font-variation-settings: normal;
+}
+
+/* The phone scale, for screens built from components/ui/phone. Night's app scale is sized for a
+   desk (13 px body); held at arm's length on a phone that reads small. These are the same jobs one
+   step up, close to iOS's own text styles, in Geist. A screen uses one scale, never both. */
+@theme inline {
+  --text-phone-headline: 2rem; --text-phone-headline--line-height: 2.375rem; --text-phone-headline--letter-spacing: -0.025em; --text-phone-headline--font-weight: 300;
+  --text-phone-stat: 2.125rem; --text-phone-stat--line-height: 2.5rem; --text-phone-stat--letter-spacing: -0.025em; --text-phone-stat--font-weight: 300;
+  --text-phone-title: 1.0625rem; --text-phone-title--line-height: 1.5rem; --text-phone-title--letter-spacing: -0.01em; --text-phone-title--font-weight: 500;
+  --text-phone-body: 1rem; --text-phone-body--line-height: 1.375rem;
+  --text-phone-control: 0.9375rem; --text-phone-control--line-height: 1.25rem;
+  --text-phone-caption: 0.8125rem; --text-phone-caption--line-height: 1.125rem;
+  --text-phone-meta: 0.75rem; --text-phone-meta--line-height: 1rem;
+  --text-phone-tab: 0.6875rem; --text-phone-tab--line-height: 0.875rem; --text-phone-tab--font-weight: 500;
+}
+
+/* How far a label set in a box moves from where its line box puts it, one value per size. These
+   put the midpoint of the cap and x-height bands on the box's centre; exemplars/_phone/NOTES.md has
+   the values that centre the caps instead. Steps of a third land on whole pixels at 3x. */
+@layer utilities {
+  .text-phone-headline { --phone-label-shift: -1px; }
+  .text-phone-stat { --phone-label-shift: -1.3333px; }
+  .text-phone-title { --phone-label-shift: -0.6667px; }
+  .text-phone-body { --phone-label-shift: 0px; }
+  .text-phone-control { --phone-label-shift: -0.3333px; }
+  .text-phone-caption { --phone-label-shift: 0px; }
+  .text-phone-meta { --phone-label-shift: -0.3333px; }
+  .text-phone-tab { --phone-label-shift: -0.6667px; }
+}
+
+@utility phone-label {
+  position: relative;
+  top: var(--phone-label-shift, 0px);
+}
+
+/* How Night moves: quietly. What arrives fades in where it will rest; what leaves just goes.
+   Nothing travels except a sheet, which a thumb can drag, and a switch's thumb. A press answers at
+   once and lets go slowly. The sheet timings below reach every drawer, desk ones included.
+   exemplars/_phone/NOTES.md ("Motion") says how a new control keeps to it.
+
+   Unlayered on purpose: vaul injects its sheet rules unlayered, and these have to beat them. */
+
+@theme {
+  --animate-arrive: arrive 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+/* A press: the fill or the ink changes the moment the thumb lands and eases back when it lifts. */
+@utility press {
+  transition-property: background-color, opacity, color;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  &:active {
+    transition-duration: 0ms;
+  }
+}
+/* A row in a list that scrolls waits a moment before it shows a press, so a thumb that is starting a
+   scroll never lights the row it started on. */
+@utility press-row {
+  transition-property: background-color, opacity, color;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  &:active {
+    transition-duration: 0ms;
+    transition-delay: 70ms;
+  }
+}
+
+/* Sheets: short and plain, up and down. vaul's own 0.5 s curve is iOS's; this is quieter. A sheet
+   let go after a drag still settles on vaul's curve, which it sets from script. */
+html [data-vaul-drawer][data-vaul-drawer-direction="bottom"] {
+  animation-duration: 0.26s;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+html [data-vaul-drawer][data-vaul-drawer-direction="bottom"][data-state="closed"] {
+  animation-duration: 0.2s;
+  animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+}
+html [data-vaul-overlay][data-vaul-snap-points] {
+  animation-duration: 0.2s;
+  animation-timing-function: ease-out;
+}
+
+/* Reduce motion: sheets fade where they rest instead of rising. The fades elsewhere stay; they move
+   nothing. */
+@media (prefers-reduced-motion: reduce) {
+  html [data-vaul-drawer][data-vaul-snap-points][data-vaul-drawer-direction="bottom"][data-state="open"] {
+    animation-name: arrive;
+  }
+  html [data-vaul-drawer][data-vaul-snap-points][data-vaul-drawer-direction="bottom"][data-state="closed"] {
+    animation-name: leave;
+  }
+}

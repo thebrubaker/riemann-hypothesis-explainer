@@ -1,0 +1,5 @@
+import { primesTo, solutions, tau, agreement } from "../components/deep-math.ts";
+console.log(primesTo(60).filter(p => p > 2).map(p => { const s = solutions(p); const a = s.shortfall / 2; const b2 = p - a * a; return `${p}:${s.shortfall}${p % 4 === 1 ? `(=2·${a}, ${p}=${a*a}+${b2}${Number.isInteger(Math.sqrt(b2)) ? "✓" : "✗"})` : ""}`; }).join(" "));
+let worst = 0; for (const p of primesTo(2000)) if (p > 2) worst = Math.max(worst, Math.abs(solutions(p).shortfall) / (2 * Math.sqrt(p))); console.log("max |shortfall| / 2√p up to 2000:", worst.toFixed(4), " zero at every p≡3 mod 4:", primesTo(2000).filter(p => p % 4 === 3).every(p => solutions(p).shortfall === 0));
+console.log("tau:", [1,2,3,4,5,6,7].map(n => tau(n).toString()).join(" "));
+const t = performance.now(); const top = Array.from({ length: 999 }, (_, i) => ({ m: i + 2, s: agreement(i + 2).share })).sort((a, b) => b.s - a.s).slice(0, 8); console.log(top.map(x => `${x.m}:${(x.s * 100).toFixed(0)}%`).join(" "), `${(performance.now() - t).toFixed(0)}ms`, "690:", agreement(690).share, "692:", agreement(692).share);
