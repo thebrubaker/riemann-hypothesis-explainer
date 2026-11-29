@@ -261,7 +261,7 @@ export function NotesPart({ openSketch }: { openSketch: (n: number) => (event: M
         </div>
         <p className="flex flex-wrap gap-x-5 gap-y-1 text-caption text-muted-foreground lg:col-span-2">
           <span className="inline-flex items-center gap-2"><KnowMark kind={1} />read for this page</span>
-          <span className="inline-flex items-center gap-2"><KnowMark kind={2} />reported by Gemini Neon, not read here</span>
+          <span className="inline-flex items-center gap-2"><KnowMark kind={2} />reported by Gemini, not read here</span>
         </p>
         <p className="text-caption text-pretty text-muted-foreground lg:col-start-1">{SLACK_CAVEAT}</p>
       </section>

@@ -31,6 +31,6 @@ Sources:
 
 `App.tsx` and `components/` are the app as served at the link above. It is written for a local React runtime and is not packaged to run on its own; the link is the built version. The figures' mathematics is in the `*-math.ts` files and has no dependencies.
 
-Parts 1 and 2 were written by Gemini; part 3, part 4 and the review of all of it by Claude; the layout by Claude's design agents.
+Parts 1 and 2 were written by Gemini. Parts 3 and 4 are by Claude, reviewed and cross-checked against the Lean source with Gemini. The layout is by Claude's design agents.
 
 No licence is attached yet.

@@ -49,7 +49,7 @@ export const LEDGER = [
       "The statement of the theorem behind the floor.",
       "The definition of the sparse set, and two places it is used.",
       "The m by m table of losses behind the cost that binds.",
-      "The bounds that show which of two m² costs binds.",
+      "The bounds behind the three tight m² limits, and the one for the exchange grid.",
       "The size of every folder, in lines.",
     ],
   },
@@ -59,7 +59,7 @@ export const LEDGER = [
       "The proofs of the three main theorems.",
       "That the proof is correct. Six kernel checkers certify that. This exploration did not.",
       "Rubinstein’s outline wherever it was not recomputed. It was written with AI help and is not checked line by line.",
-      "Most of what Gemini Neon traced through the source beyond the lines listed below.",
+      "Most of what Gemini traced through the source beyond the lines listed below.",
     ],
   },
 ] as const;
@@ -76,7 +76,7 @@ export const STOPS = [
 ] as const;
 
 export const FALSE_TRAILS = [
-  "We first took the exchange grid’s m² turns for the cost that sets the ½. They are real, and cheap. The cost that binds is in the denominators.",
+  "We first took the exchange grid’s m² turns for the cost that sets the ½. They are real, and cheap. The costs that bind are elsewhere: in the denominators, in the size comparison for a single lift, and at one auxiliary prime.",
   "The ½ in the table of losses looked like the critical line turning up inside the machinery. It is a spacing choice.",
   "The folder the proof calls Supplement is not the outline’s appendix of worked examples. It is analysis used elsewhere in the proof.",
 ] as const;
@@ -91,7 +91,7 @@ export const NOT_CLAIMED =
   "These notes do not claim that the proof was verified here, that any of its three main theorems was checked, or that the sketches compute the proof’s own objects. They compute small relatives of them. The scripts behind the first column, and this app’s source, are public at github.com/thebrubaker/riemann-hypothesis-explainer.";
 
 // Section "Where the proof is tight, and where it has room". `read` says whether the cited lines were read for
-// this page (true) or are reported by Gemini Neon from its own reading of the source (false).
+// this page (true) or are reported by Gemini from its own reading of the source (false).
 export const SLACK_LEAD =
   "The zeros are on the line, so the proof cannot have room to spare in its final exponent. Somewhere it has to be tight. Reading its inequalities for slack shows where: one limit, m² no larger than about x, is reached in three separate places, on both the ceiling and the floor, while much of the rest has room to burn. For anyone trying to shorten the proof, the first list is where savings are not to be had and the second is where a cruder argument would do.";
 
@@ -101,15 +101,15 @@ export const SLACK_SCALES =
 export const TIGHT = [
   { what: "The floor, prime by prime: denominators lost through congruences. A loss proportional to m for each lift, against a budget divided by m.", where: "New/Congruences/FitTwistsExist.lean, lines 135–140 and 231", read: true },
   { what: "The floor, in ordinary size: the comparison made for a single lift stretches lengths by an amount proportional to m, against the same budget.", where: "New/OneLift/LiftVolumeHeight.lean, lines 192–194 and 762–765", read: true },
-  { what: "The ceiling: the loss allowed at one auxiliary prime is proportional to m, and the size of that prime grows with m as well.", where: "New/UpperBound/Size/Estimates.lean, lines 316–320", read: true },
+  { what: "The ceiling: the loss allowed at one auxiliary prime is proportional to m, and the number of digits of that prime grows in proportion to m as well.", where: "New/UpperBound/Size/Estimates.lean, lines 316–320 and 379–382; New/Reduction/Data/Sizes.lean, line 25", read: true },
 ] as const;
 
 export const ROOMY = [
-  { what: "The exchange grid: m × m turns, each costing about x₁, against a budget near b.", where: "New/Determinant/Twist/LongForms.lean, lines 108–112", read: true },
+  { what: "The exchange grid: m × m turns, each costing about x₁ times a fixed power of x, against a budget near b.", where: "New/Determinant/Twist/LongForms.lean, lines 108–112", read: true },
   { what: "The second cut-off: the classical prime number theorem, applied far out at x₁, leaves an error below x⁻² where about x to the power −½ would do.", where: "New/Reduction/OneSidedBound.lean; section 10 of the outline", read: false },
-  { what: "Completing the family of arrows to a full basis: about x₁² for each missing direction, against b.", where: "New/Determinant/Twist/LongForms.lean, lines 120–131", read: false },
+  { what: "Completing the family of arrows to a full basis: each missing direction costs about x₁² × b², but fewer than 4/b² of the directions are missing, which leaves about x₁² for each dimension, against b.", where: "New/Determinant/Twist/LongForms.lean, lines 226–241", read: true },
   { what: "Class-number, twist and related errors: fixed powers of x, some as large as x⁴⁰⁰⁰, against a budget larger than b.", where: "New/Congruences/FitTwistsExist.lean, lines 158–223", read: false },
 ] as const;
 
 export const SLACK_CAVEAT =
-  "Whether each of the three tight places is unavoidable in any proof of this kind is not established. What the source shows is that in this proof, as written, all three sit on the same limit. The map was drafted by Gemini Neon from the Lean source, and the rows marked as read were then checked against it for this page.";
+  "Whether each of the three tight places is unavoidable in any proof of this kind is not established. What the source shows is that in this proof, as written, all three sit on the same limit. The map was drafted by Gemini from the Lean source, and the rows marked as read were then checked against it for this page.";

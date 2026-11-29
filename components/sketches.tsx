@@ -664,7 +664,7 @@ function BehrendSketch() {
           </p>
           <p>
             The definition of the proof’s sparse set, and its use in the argument that the predicted rate is attained,
-            were read in the Lean source after Gemini Neon pointed to them. Neon also reports a second use, in the
+            were read in the Lean source after Gemini pointed to them. Neon also reports a second use, in the
             bounds on denominators, which was not checked for this page. The outline mentions the set in its section
             11: {OUTLINE}.
           </p>
@@ -720,7 +720,7 @@ function TurnsSketch() {
           <p>
             The proof’s guide lists “a monotone path through two grids; the move of a path across one square. The
             first path becomes the last by m² turns.” One grid is drawn here. The question of why the cost is exactly
-            m² came from Gemini Neon, in conversation, and so did the answer that the grid is not the instance that
+            m² came from Gemini, in conversation, and so did the answer that the grid is not the instance that
             binds.
           </p>
           <p>
@@ -776,7 +776,7 @@ function UnfoldSketch() {
         <p>
           A one-dimensional picture of unfolding. In the proof the cells belong to a group acting on a much larger
           space, and the sums being unfolded are Poincaré series (sections 11 and 13 of {OUTLINE}). That the hard part
-          is one constant serving every variant is Gemini Neon’s reading of the source, and it matches the outline’s
+          is one constant serving every variant is Gemini’s reading of the source, and it matches the outline’s
           remark that the seesaw’s constant cancels. The two areas here are computed by different methods, one by
           formula and one by adding up the stack.
         </p>
@@ -883,7 +883,7 @@ function DenominatorSketch() {
       notes={
         <p>
           An exact toy: every number in the readout is computed from the four sliders. The example with (1, 2) and the
-          idea of drawing it are Gemini Neon’s, from a conversation about what these sketches leave out. The outline
+          idea of drawing it are Gemini’s, from a conversation about what these sketches leave out. The outline
           puts the proof’s version in one line of its section 14, “The projection of integral forms onto the lifts
           can have denominators. They are congruence numbers.” See {OUTLINE}.
         </p>
@@ -936,7 +936,7 @@ function CeilingSketch() {
           The level curve is real and the added wave is made up, with its size chosen so that the crossing is visible
           on this chart. The argument is sections 1, 3 and 4 of {OUTLINE}: the one-sided criterion, the opposite signs
           of the two families, and the choice of the grid by an estimate of how rare such zeros are. That the
-          machinery never sees an individual zero, and the suggestion to draw this, are Gemini Neon’s.
+          machinery never sees an individual zero, and the suggestion to draw this, are Gemini’s.
         </p>
       }
     />
